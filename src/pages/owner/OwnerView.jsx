@@ -275,7 +275,7 @@ export default function OwnerView() {
           {/* Balances to collect */}
           <div id="ov-balances" className="scroll-mt-20">
             <Section icon={Receipt} title="Balances to collect" subtitle={`${m.withBal.length} projects · ${inr(sumBy(m.withBal, "balance"))} owed${m.followups.length ? ` · ${m.followups.length} in Payment Tracker` : ""}`}
-              action={<Select value={perPage} onChange={(e) => { setPerPage(Number(e.target.value)); pg.setPage(1); }} options={[{ value: 10, label: "10 / page" }, { value: 25, label: "25 / page" }, { value: 50, label: "50 / page" }]} className="w-28" />}>
+              action={<Select value={perPage} onChange={(e) => { setPerPage(Number(e.target.value)); pg.setPage(1); }} options={[{ value: 10, label: "10 / page" }, { value: 25, label: "25 / page" }, { value: 50, label: "50 / page" }]} className="w-36" />}>
               <div className="flex flex-wrap gap-2 px-5 pt-4">
                 {[["done", "Done or past date", m.withBal.filter((p) => p.done || p.pastEnd).length], ["week", "Due in 7 days", m.withBal.filter((p) => p.deadline && p.deadline >= today && p.deadline <= addDays(today, 7)).length], ["all", "All project balances", m.withBal.length], ["tracker", "Payment Tracker", m.followups.length]].map(([k, l, n]) => (
                   <button key={k} onClick={() => { setChip(k); pg.setPage(1); }} className={cx("rounded-full border px-3 py-1 text-xs font-semibold transition", chip === k ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300" : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800")}>{l} <span className="opacity-60">{n}</span></button>

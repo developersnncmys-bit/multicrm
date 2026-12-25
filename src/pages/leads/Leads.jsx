@@ -325,7 +325,7 @@ function AllLeadsTab({ leads, intel, views, view, setView, onOpen, onCall, onWa,
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 text-sm dark:border-slate-800">
               <span className="text-slate-500">{rows.length} leads · {inr(rows.reduce((s, l) => s + (l.value || 0), 0))} total value</span>
               <div className="flex items-center gap-2">
-                <Select value={size} onChange={(e) => setSize(Number(e.target.value))} options={[10, 20, 50, 100].map((n) => ({ value: n, label: `${n} / page` }))} className="!h-8 !w-28 !py-1 text-xs" />
+                <Select value={size} onChange={(e) => setSize(Number(e.target.value))} options={[10, 20, 50, 100].map((n) => ({ value: n, label: `${n} / page` }))} className="!h-8 !w-36 !py-1 text-xs" />
                 <Button size="icon" variant="ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}><ChevronLeft className="h-4 w-4" /></Button>
                 <span className="font-medium text-slate-600 dark:text-slate-300">{page} / {pages}</span>
                 <Button size="icon" variant="ghost" disabled={page >= pages} onClick={() => setPage(page + 1)}><ChevronRight className="h-4 w-4" /></Button>

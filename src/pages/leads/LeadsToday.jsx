@@ -70,23 +70,28 @@ export default function LeadsToday({ leads, intel, views, goView, onOpen, onCall
 
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         <Card className="overflow-hidden">
-          <CardHeader title="Your list for today" subtitle={`${t.queue.length} leads ranked by score, urgency and value`} action={<Select value={size} onChange={(e) => { setSize(Number(e.target.value)); setPage(1); }} options={[10, 20, 50].map((n) => ({ value: n, label: `${n} / page` }))} className="!h-8 !w-28 !py-1 text-xs" />} />
+          <CardHeader title="Your list for today" subtitle={`${t.queue.length} leads ranked by score, urgency and value`} action={<Select value={size} onChange={(e) => { setSize(Number(e.target.value)); setPage(1); }} options={[10, 20, 50].map((n) => ({ value: n, label: `${n} / page` }))} className="!h-8 !w-36 !py-1 text-xs" />} />
           {slice.length === 0 ? <EmptyState icon={ListChecks} title="Nothing urgent" text="No new, hot or due leads right now. Great job!" /> : (
             <ol className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
               {slice.map((l, i) => (
-                <li key={l.id} onClick={() => onOpen(l.id)} className="flex cursor-pointer flex-wrap items-center gap-3 px-5 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800/40 sm:flex-nowrap">
-                  <span className="w-5 text-right text-xs font-bold tabular-nums text-slate-400">{(pg - 1) * size + i + 1}</span>
-                  <Avatar name={l.name} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{l.name}<span className="truncate font-normal text-slate-400">· {l.company || l.service}</span></p>
-                    <NextStep n={intel.next[l.id]} />
+                <li key={l.id} onClick={() => onOpen(l.id)} className="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  {/* Wraps the value and buttons onto a second line when the card is too narrow */}
+                  <div className="flex min-w-0 grow basis-80 items-center gap-3">
+                    <span className="w-5 shrink-0 text-right text-xs font-bold tabular-nums text-slate-400">{(pg - 1) * size + i + 1}</span>
+                    <Avatar name={l.name} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{l.name} <span className="font-normal text-slate-400">· {l.company || l.service}</span></p>
+                      <NextStep n={intel.next[l.id]} />
+                    </div>
+                    <ScorePill s={intel.score[l.id]} className="shrink-0" />
                   </div>
-                  <ScorePill s={intel.score[l.id]} />
-                  <span className="hidden w-24 text-right text-sm font-semibold tabular-nums text-slate-700 dark:text-slate-200 lg:block">{inr(l.value)}</span>
-                  <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
-                    <a href={telLink(l.phone)} onClick={() => onCall(l)} className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white hover:bg-emerald-700"><Phone className="h-3.5 w-3.5" />Call</a>
-                    <Button size="sm" variant="secondary" icon={MessageCircle} onClick={() => onWa(l)}>WhatsApp</Button>
-                    <Button size="sm" variant="ghost" icon={Clock3} onClick={() => onLater(l)} title="Move follow-up to tomorrow">Later</Button>
+                  <div className="ml-auto flex items-center gap-3">
+                    <span className="hidden w-24 text-right text-sm font-semibold tabular-nums text-slate-700 dark:text-slate-200 lg:block">{inr(l.value)}</span>
+                    <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
+                      <a href={telLink(l.phone)} onClick={() => onCall(l)} className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white hover:bg-emerald-700"><Phone className="h-3.5 w-3.5" />Call</a>
+                      <Button size="sm" variant="secondary" icon={MessageCircle} onClick={() => onWa(l)}>WhatsApp</Button>
+                      <Button size="sm" variant="ghost" icon={Clock3} onClick={() => onLater(l)} title="Move follow-up to tomorrow">Later</Button>
+                    </div>
                   </div>
                 </li>
               ))}
